@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jialu Sun — Networking &amp; Distributed Computing</title>
+<meta name="description" content="Personal page of Jialu Sun, student of Networking and Distributed Computing at XJTLU Entrepreneur College (Taicang).">
+<meta name="author" content="Jialu Sun">
+<meta name="theme-color" content="#0e1a2b">
+<meta property="og:title" content="Jialu Sun — Networking &amp; Distributed Computing">
+<meta property="og:description" content="Coursework portfolio: socket programming, MapReduce, Hadoop, Spark and Spark MLlib.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="Home">
+      <span class="brand-mark" aria-hidden="true">JS</span>
+      <span class="brand-text">Jialu Sun</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+      <span class="nav-toggle-bar" aria-hidden="true"></span>
+      <span class="nav-toggle-label">Menu</span>
+    </button>
+    <nav class="nav" id="primary-nav" aria-label="Primary">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow">CSI205TC · Networking and Distributed Computing</p>
+        <h1 id="hero-title">Building systems that talk to each other — from sockets to Spark.</h1>
+        <p class="lede">
+          I am a student at the Academy of Artificial Intelligence and Advanced Technology,
+          Xi&rsquo;an Jiaotong-Liverpool University (Taicang). This page collects the work I did
+          for CSI205TC: a TCP/UDP video streamer, a hand-written MapReduce engine, word counts in
+          Hadoop and Spark, and a Spark MLlib classifier.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">See the projects</a>
+          <a class="button ghost" href="https://github.com/Tobiichi-Origami-siki" rel="noopener">GitHub profile</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <svg viewBox="0 0 220 220" role="img" aria-label="Monogram">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#3ddc97"/>
+              <stop offset="100%" stop-color="#4aa8ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="110" cy="110" r="104" fill="none" stroke="url(#g1)" stroke-width="3" opacity="0.75"/>
+          <circle cx="110" cy="110" r="86" fill="url(#g1)" opacity="0.12"/>
+          <text x="110" y="132" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+                font-size="66" font-weight="700" fill="url(#g1)">JS</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <h2 id="about-title">About</h2>
+      <div class="about-grid">
+        <div>
+          <p>
+            My interests sit where networks meet data: how bytes actually travel, why a reliable
+            stream behaves differently from a datagram service under loss, and how the same word
+            count is expressed in a 1990s batch model and in a modern in-memory engine.
+          </p>
+          <p>
+            The five projects below were built for CSI205TC and are deliberately small enough to
+            read end to end. Each one ships with measurements rather than assertions: throughput,
+            frame loss, job timings and model metrics are all produced by scripts in the repository.
+          </p>
+        </div>
+        <dl class="facts">
+          <div><dt>Programme</dt><dd>BEng, AIAT, XJTLU (Taicang)</dd></div>
+          <div><dt>Module</dt><dd>CSI205TC Networking &amp; Distributed Computing</dd></div>
+          <div><dt>Focus</dt><dd>Transport protocols, distributed data processing, applied ML</dd></div>
+          <div><dt>Tools</dt><dd>Python, Java, Hadoop, Spark, Wireshark</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title">Projects</h2>
+      <p class="section-lede">Five pieces of coursework, each with code, data and a short analysis.</p>
+      <div class="cards">
+        <article class="card">
+          <p class="card-tag">Sockets</p>
+          <h3>TCP vs UDP video streaming</h3>
+          <p>
+            A JPEG frame protocol with a 26-byte header, implemented over both transports, plus a
+            bottleneck emulator that injects rate limits, delay and loss so the two can be compared
+            honestly.
+          </p>
+          <p class="card-meta">Python · sockets · performance measurement</p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Distributed</p>
+          <h3>MapReduce from scratch</h3>
+          <p>
+            A word-count engine with mapper, partitioner, combiner, shuffle and reducer stages,
+            written in pure Python to show what a framework hides.
+          </p>
+          <p class="card-meta">Python · multiprocessing · algorithm design</p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Hadoop + Spark</p>
+          <h3>Word count, two ways</h3>
+          <p>
+            The same job in Hadoop MapReduce and Apache Spark, with a comparison of programming
+            model, shuffle behaviour, execution time and suitability for large-scale data.
+          </p>
+          <p class="card-meta">Java · Hadoop Streaming · PySpark</p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Machine learning</p>
+          <h3>Churn prediction with MLlib</h3>
+          <p>
+            A full supervised-learning pipeline — cleaning, encoding, scaling, training, threshold
+            selection and evaluation — with ROC-AUC, PR-AUC and calibration analysis.
+          </p>
+          <p class="card-meta">Spark MLlib · classification · evaluation</p>
+        </article>
+        <article class="card">
+          <p class="card-tag">Networking</p>
+          <h3>This page, measured</h3>
+          <p>
+            The site is served by GitHub Pages; the analysis behind it resolves the host, measures
+            latency, traces the route and breaks an HTTPS fetch into DNS, TCP, TLS and TTFB phases.
+          </p>
+          <p class="card-meta">DNS · TCP · TLS · HTTP/2</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">Skills</h2>
+      <ul class="skill-list">
+        <li><span>Python</span><span class="bar" style="--v: 90%"></span></li>
+        <li><span>Socket programming</span><span class="bar" style="--v: 85%"></span></li>
+        <li><span>Java</span><span class="bar" style="--v: 65%"></span></li>
+        <li><span>Hadoop / HDFS</span><span class="bar" style="--v: 70%"></span></li>
+        <li><span>Apache Spark</span><span class="bar" style="--v: 75%"></span></li>
+        <li><span>Wireshark</span><span class="bar" style="--v: 70%"></span></li>
+        <li><span>Linux / shell</span><span class="bar" style="--v: 75%"></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section alt" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title">Contact</h2>
+      <p class="section-lede">The fastest way to reach me is email; the code lives on GitHub.</p>
+      <div class="contact-grid">
+        <a class="contact-card" href="mailto:Jialu.Sun@example.com">
+          <span class="contact-label">Email</span>
+          <span class="contact-value">Jialu.Sun@example.com</span>
+        </a>
+        <a class="contact-card" href="https://github.com/Tobiichi-Origami-siki" rel="noopener">
+          <span class="contact-label">GitHub</span>
+          <span class="contact-value">github.com/tobiichi-origami-siki</span>
+        </a>
+        <a class="contact-card" href="https://www.xjtlu.edu.cn/" rel="noopener">
+          <span class="contact-label">University</span>
+          <span class="contact-value">XJTLU, Taicang</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>&copy; <span id="year">2026</span> Jialu Sun. Built as coursework for CSI205TC.</p>
+    <p class="footer-meta">Static site · GitHub Pages · no trackers</p>
+  </div>
+</footer>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>

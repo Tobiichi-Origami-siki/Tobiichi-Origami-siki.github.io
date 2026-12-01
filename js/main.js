@@ -66,20 +66,25 @@
     });
   }
 
-  // Reveal cards once they enter the viewport.
-  var cards = document.querySelectorAll(".card");
-  if ("IntersectionObserver" in window && cards.length) {
-    cards.forEach(function (card) {
-      card.style.opacity = "0";
-      card.style.transform = "translateY(10px)";
-      card.style.transition = "opacity 320ms ease, transform 320ms ease";
-    });
+  // Reveal cards on scroll, but never at the cost of hiding content.
+  // The class is added by the script, so with JavaScript disabled the cards
+  // stay visible; a timer and the print event guarantee that a capture or a
+  // print job never produces a blank section.
+  var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
+  var reduceMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if ("IntersectionObserver" in window && cards.length && !reduceMotion) {
+    document.documentElement.classList.add("js-reveal");
+
+    var reveal = function (card) {
+      card.classList.add("is-visible");
+    };
     var cardObserver = new IntersectionObserver(
       function (entries, obs) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
-            entry.target.style.opacity = "1";
-            entry.target.style.transform = "none";
+            reveal(entry.target);
             obs.unobserve(entry.target);
           }
         });
@@ -88,6 +93,13 @@
     );
     cards.forEach(function (card) {
       cardObserver.observe(card);
+    });
+
+    window.setTimeout(function () {
+      cards.forEach(reveal);
+    }, 1200);
+    window.addEventListener("beforeprint", function () {
+      cards.forEach(reveal);
     });
   }
 })();

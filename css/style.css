@@ -382,3 +382,25 @@ h2 {
   body { background: #fff; }
   .card, .facts { box-shadow: none; }
 }
+
+/* Reveal animation. Cards are visible by default; the script adds .js-reveal
+   to <html> only when it can reveal them again, so a no-JS visitor, a print
+   job or a full-page screenshot never sees an empty section. */
+.js-reveal .card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 320ms ease, transform 320ms ease;
+}
+
+.js-reveal .card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media print {
+  .js-reveal .card,
+  .card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
